@@ -12,7 +12,6 @@
 
 #include "cub3d.h"
 
-//*i car on modifie l'original
 int	parse_texture(char *line, int *i, char **dest, int len)
 {
 	int	start;
@@ -32,14 +31,6 @@ int	parse_texture(char *line, int *i, char **dest, int len)
 		return (ft_putstr_fd("Error\nExtra argument.\n", 2), -1);
 	return (1);
 }
-// dans cette focntion on recupere uniquement une chaine et si y'a
-// plus d'une chaine c'est un arg en trop
-// le i - start = si ton i avance avec i++ t'auras par ex i = 4 
-// et start = 0 et ta string totale fait 7, ca's'arrete a 4 
-// de longueur (dest = destination)
-// ligne 29 je reregarde s'il reste pas des tab ou espaces APRES que
-// j'ai recupere mes textures puis les caracteres aussi avec
-// if (line) donc si ca continue 
 
 int	map_exist(int ac, char **av, int *fd)
 {
@@ -65,23 +56,11 @@ int	map_exist(int ac, char **av, int *fd)
 	}
 	return (0);
 }
-// on verifie que c'est bien un fichier .cub en comparant la
-// longueur des strings qu'on lui donne avec les 4 caracteres de ".cub"
-// on ouvre le fichier pour le lire seulement
-
-//static int	has_all_texcol(t_game *game)
-//{
-	//return (game->no_texture && game->so_texture
-		//&& game->ea_texture && game->we_texture
-		//&& game->f_already_def && game->c_already_def);
-//}
 
 int	is_map_line(char *line)
 {
 	int	i;
 
-	//if (!has_all_texcol(game))
-		//return (0);
 	i = 0;
 	while (line[i] == ' ' || line[i] == '\t')
 		i++;
@@ -98,7 +77,6 @@ int	is_map_line(char *line)
 		return (0);
 	return (1);
 }
-// on regarde juste si c'est une ligne de map genre 1 ou 0
 
 void remove_newline(char *line)
 {

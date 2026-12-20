@@ -54,4 +54,3 @@ void	cleanup_parsing(t_game *game, int fd)
 	if (fd >= 0)
 		close(fd);
 }
-//gnl -1 parce que quand on fd < 0 ca compte le -1 donc on free comme dans la fonction

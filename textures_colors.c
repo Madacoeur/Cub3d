@@ -95,5 +95,3 @@ int check_colors(char *line, t_game *game, int fd)
     }
     return (0);
 }
-// if (!line[i]) si c'est une ligne vide, avec uniquement des espaces
-// ou des caracteres autre que NO SO etc

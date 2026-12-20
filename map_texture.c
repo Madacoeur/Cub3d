@@ -18,7 +18,7 @@ static void	update_map_width(t_game *game, char *line)
 
 	len = (int)ft_strlen(line);
 	if (len > game->width)
-		game->width = len; //si la longueur de la ligne ajoutee est superieur a la lngr totale de la map alors ca remplace
+		game->width = len;
 }
 
 static int	add_map_line(t_game *game, char *line)
@@ -28,32 +28,21 @@ static int	add_map_line(t_game *game, char *line)
 
 	new_map = malloc(sizeof(char *) * (game->height + 2));
 	if (!new_map)
-		//free_grid(game->map, game);
-		//game->map = NULL; // on remet a NULL pour bien nettoyer
 		return (0);
 	i = 0;
 	while (i < game->height)
 	{
-		new_map[i] = game->map[i]; // recopie l'ancien tab d'adresses dans la nouvelle map
+		new_map[i] = game->map[i];
 		i++;
 	}
-	new_map[i] = line; // place la nvlle ligne a la fin 
-	new_map[i + 1] = NULL; // apres la nvlle ligne on s'arrete la
+	new_map[i] = line;
+	new_map[i + 1] = NULL;
 	free(game->map);
-	game->map = new_map; // remplace l'ancien tab d'adresses apres s'en etre debarrasse avec le free
+	game->map = new_map;
 	game->height++;
 	update_map_width(game, line);
 	return (1);
 }
-// on aggrandi le tableau petit a petit avec ca parce qu'on a pas une taille decise du tableau
-
-//static void	handle_texcol_line(char *line, t_game *game, int fd)
-//{
-	//if (!textures_p1(line, game, fd) && !textures_p2(line, game, fd)
-		//&& !check_colors(line, game, fd))
-		//check_unknown_id(line, game, fd);
-	//free(line);
-//}
 
 int handle_texcol_line(char *line, t_game *game, int fd)
 {

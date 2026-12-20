@@ -46,17 +46,15 @@ int	validate_map(t_game *game)
 		}
 		y++;
 	}
-	if (players != 1) // si c'est pas un seul player donc le booleen est incorrect ca renvoie direct 0
+	if (players != 1)
 		return (ft_putstr_fd("Error\nWrong number of player.\n", 2), 0);
-	return (players == 1); // si c'est bien un seul player donc le booleen est correct ca renvoie direct 1
+	return (players == 1);
 }
-// sert a verifier que la map est valide en verifiant que toutes les lignes existent,
-// que tous les caracteres sont valides et qu'il y a exactement un joueur
 
 int	validate_map_lines(t_game *game)
 {
 	int	y;
-	
+
 	if (!game->map || game->height <= 0)
 	return (0);
 	y = 0;

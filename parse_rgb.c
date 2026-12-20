@@ -12,16 +12,16 @@
 
 #include "cub3d.h"
 
-int parse_rgb_value(char *line, int *i, int *stock) // je mets des * partout parce que sinon je peux pas appeler la fonction avec l'adresse memoire direct
+int parse_rgb_value(char *line, int *i, int *stock)
 {
     *stock = 0;
-    if (line[*i] < '0' || line[*i] > '9') //securite
+    if (line[*i] < '0' || line[*i] > '9')
         return (0);
-    while (line[*i] >= '0' && line[*i] <= '9') //tant que c'est un chiffre donc pas de virgule ou quoi pour pouvoir lire meme les gros nombres
+    while (line[*i] >= '0' && line[*i] <= '9')
     {
         if (*stock * 10 + line[*i] - '0' > 255)
             return (0);
-        *stock = (*stock) * 10 + line[*i] - 48; //*
+        *stock = (*stock) * 10 + line[*i] - 48;
         (*i)++;
     }
     return (1);
@@ -35,7 +35,7 @@ int	rgb_separator(char *line, int *i, int j)
 	{
 		if (line[*i] != ',')
 			return (0);
-		(*i)++; //on saute la virgule
+		(*i)++;
 	}
 	else if (line[*i] != '\0')
 		return (0);
@@ -46,7 +46,7 @@ int rgb_loop(char *line, t_game *game, int *i, char type)
 {
     int stock;
     int j;
-    
+
     j = 0;
     while (j < 3)
     {
@@ -55,9 +55,9 @@ int rgb_loop(char *line, t_game *game, int *i, char type)
         if (!parse_rgb_value(line, i, &stock))
             return (0);
         if (type == 'F')
-            game->floor_color[j] = stock; //ici je stocke le copie dans ma struct
+            game->floor_color[j] = stock;
         else
-            game->ceiling_color[j] = stock; //on met [j] parce que dans la strutc on est sur [3] donc ca n'ecrase pas les 3 valeurs RGB mais les prend chacune leur tour
+            game->ceiling_color[j] = stock;
         if (!rgb_separator(line, i, j))
 			return (0);
 		j++;
@@ -68,27 +68,17 @@ int rgb_loop(char *line, t_game *game, int *i, char type)
         game->c_already_def = 1;
     return (1);
 }
-// on doit faire les couleurs RGB donc c'est la meme logique trois fois
-// d'abord pour Red jusqu'a la virgule puis, Green et enfin, Blue
 
 int parse_color(char *line, t_game *game)
 {
     int i;
     char type;
-    
+
     i = 0;
     while (line[i] == '\t' || line[i] == ' ')
         i++;
-    type = line[i]; // on memorise les caracteres F ou C
-    i++; // saute le caractere
+    type = line[i];
+    i++;
     return (rgb_loop(line, game, &i, type));
 }
-// ok donc imaginons j'ai 'F', je selectionne F et je le mets de cote
-// (je le stock), puis quand je vais lire les chiffres donc valeurs RGB
-// je vais attribuer a la couleur correspondante comme ca rgb_loop rempli les bonnes valeurs dans la bonne couleur de floor ou ceiling
 
-
-//* *stock = stock * 10 + line[*i] - 48; pour cette ligne c'est comme dans atoi
-// si on a 220, d'abord on lit '2' donc stock = 0 * 10 + 2 = 2, ensuite le deuxieme chiffre '2' donc stock = 2 * 10 + 2 = 22
-// et enfin le dernier chiffre '0' donc stock = 22 * 10 + 0 = 220
-// puis pour le - 48 c'est '0' en ascii donc si tu veux 1 tu fais 49 (1 en ascii) - 48 (0 en ascii) ca fait 1
