@@ -18,14 +18,16 @@
 # include <unistd.h>
 # include <fcntl.h>
 # include <math.h>
+# include <sys/time.h>
 # include <X11/keysym.h>
 # include "mlx.h"
 
 # define WIN_WIDTH 800
 # define WIN_HEIGHT 600
 
-# define MOVE_SPEED 0.05
-# define ROT_SPEED 0.03
+# define MOVE_SPEED 3.0
+# define ROT_SPEED 2.5
+# define WALL_MARGIN 0.2
 # define FOV_PLANE 0.66
 
 # define TEX_NO 0
@@ -112,6 +114,7 @@ typedef struct s_game
 	t_config	config;
 	t_player	player;
 	t_keys		keys;
+	double		last_time;
 }	t_game;
 
 /* main.c */
@@ -140,10 +143,19 @@ int		render(t_game *game);
 int		load_textures(t_game *game);
 int		get_tex_pixel(t_img *tex, int x, int y);
 
+/* keys.c */
+void	set_key(t_keys *keys, int keycode, int value);
+int		key_release(int keycode, t_game *game);
+int		focus_out(t_game *game);
+
+/* move.c */
+void	update_player(t_game *game, double dt);
+
 /* player.c */
 void	init_player(t_game *game);
 
 /* raycast.c */
+int		is_wall(t_config *config, int x, int y);
 void	cast_ray(t_game *game, t_ray *ray, int x);
 
 /* fake_parsing.c (temporaire, remplace par le parsing du binome) */

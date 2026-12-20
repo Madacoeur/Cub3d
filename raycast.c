@@ -62,7 +62,8 @@ static void	init_step(t_player *p, t_ray *ray)
 }
 
 // vrai si la case (x, y) est un mur, ou en dehors de la carte (securite)
-static int	is_wall(t_config *config, int x, int y)
+// (aussi utilisee par move.c pour les collisions)
+int	is_wall(t_config *config, int x, int y)
 {
 	if (y < 0 || y >= config->map_h || x < 0)
 		return (1);

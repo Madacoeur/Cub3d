@@ -42,10 +42,13 @@ int	close_game(t_game *game)
 	return (0);
 }
 
+// appelee par la mlx quand une touche est enfoncee
 int	key_press(int keycode, t_game *game)
 {
 	if (keycode == XK_Escape)
 		close_game(game);
+	// w a s d et fleches : on retient juste que la touche est enfoncee
+	set_key(&game->keys, keycode, 1);
 	return (0);
 }
 
@@ -66,7 +69,10 @@ int	main(int argc, char **argv)
 	// charge les 4 fichiers .xpm (erreur si un chemin est faux)
 	if (load_textures(&game))
 		exit_error(&game, "cannot load a wall texture (NO, SO, WE or EA)");
+	// 2 = touche enfoncee, 3 = touche relachee, 10 = perte du focus
 	mlx_hook(game.win, 2, 1L << 0, key_press, &game);
+	mlx_hook(game.win, 3, 1L << 1, key_release, &game);
+	mlx_hook(game.win, 10, 1L << 21, focus_out, &game);
 	mlx_hook(game.win, 17, 0, close_game, &game);
 	// la mlx appellera render() en boucle, des qu'elle n'a rien a faire
 	mlx_loop_hook(game.mlx, render, &game);

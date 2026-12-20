@@ -17,6 +17,8 @@ SRCS        = main.c \
               player.c \
               raycast.c \
               textures.c \
+              keys.c \
+              move.c \
               fake_parsing.c
 OBJS        = $(SRCS:.c=.o)
 
