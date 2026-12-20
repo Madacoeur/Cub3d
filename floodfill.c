@@ -122,7 +122,7 @@ int	map_closed_verif(t_game *game)
 	int		is_closed;
 
 	if (!find_player(game, &py, &px))
-		return (ft_putstr_fd("Error: Invalid map\n", 2), 0);
+		return (ft_putstr_fd("Error\nInvalid map\n", 2), 0);
 	grid = copy_grid(game);
 	if (!grid)
 		return (0);
@@ -131,7 +131,7 @@ int	map_closed_verif(t_game *game)
 		is_closed = check_isolated_zeros(grid, game);
 	free_grid(grid, game);
 	if (!is_closed)
-		ft_putstr_fd("Error: Map is not closed\n", 2);
+		ft_putstr_fd("Error\nMap is not closed\n", 2);
 	return (is_closed);
 }
 

@@ -13,7 +13,7 @@
 #include "cub3d.h"
 
 //*i car on modifie l'original
-void	parse_texture(char *line, int *i, char **dest, int len)
+int	parse_texture(char *line, int *i, char **dest, int len)
 {
 	int	start;
 
@@ -21,7 +21,7 @@ void	parse_texture(char *line, int *i, char **dest, int len)
 	while (line[*i] == ' ' || line[*i] == '\t')
 		(*i)++;
 	if (!line[*i])
-		return ;
+		return (1);
 	start = *i;
 	while (line[*i] && line[*i] != ' ' && line[*i] != '\t')
 		(*i)++;
@@ -29,10 +29,8 @@ void	parse_texture(char *line, int *i, char **dest, int len)
 	while (line[*i] == ' ' || line[*i] == '\t')
         (*i)++;
 	if (line[*i])
-	{
-		write(2, "Error: Extra argument.\n", 23);
-    	exit(1);
-	}
+		return (ft_putstr_fd("Error\nExtra argument.\n", 2), -1);
+	return (1);
 }
 // dans cette focntion on recupere uniquement une chaine et si y'a
 // plus d'une chaine c'est un arg en trop
@@ -49,19 +47,20 @@ int	map_exist(int ac, char **av, int *fd)
 
 	if (ac != 2)
 	{
-		write(2, "Error: Wrong arguments number.\n", 31);
+		ft_putstr_fd("Error\nWrong arguments number.\n", 2);
 		return (1);
 	}
 	len = ft_strlen(av[1]);
-	if (len < 4 || ft_strncmp(&av[1][len - 4], ".cub", 4) != 0)
+	if (len < 5 || av[1][len - 5] == '/'
+		|| ft_strncmp(&av[1][len - 4], ".cub", 4) != 0)
 	{
-		write(2, "Error: Invalid file extension.\n", 31);
+		ft_putstr_fd("Error\nInvalid file extension.\n", 2);
 		return (1);
 	}
 	*fd = open(av[1], O_RDONLY);
 	if (*fd < 0)
 	{
-		write(2, "Error: Fail to open file.\n", 26);
+		ft_putstr_fd("Error\nFail to open file.\n", 2);
 		return (1);
 	}
 	return (0);

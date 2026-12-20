@@ -26,16 +26,14 @@ int textures_p1(char *line, t_game *game, int fd)
     {
         if (!double_def_tex("NO", game->no_texture, game, fd))
             return (-1);
-        parse_texture(line, &i, &game->no_texture, 2);
-        return (1);
+        return (parse_texture(line, &i, &game->no_texture, 2));
     }
     else if (ft_strncmp(&line[i], "SO", 2) == 0
         && (line[i + 2] == '\t' || line[i + 2] == ' '))
     {
         if (!double_def_tex("SO", game->so_texture, game, fd))
             return (-1);
-        parse_texture(line, &i, &game->so_texture, 2);
-        return (1);
+        return (parse_texture(line, &i, &game->so_texture, 2));
     }
     return (0);
 }
@@ -54,16 +52,14 @@ int textures_p2(char *line, t_game *game, int fd)
     {
         if (!double_def_tex("EA", game->ea_texture, game, fd))
             return (-1);
-        parse_texture(line, &i, &game->ea_texture, 2);
-        return (1);
+        return (parse_texture(line, &i, &game->ea_texture, 2));
     }
     else if (ft_strncmp(&line[i], "WE", 2) == 0
         && (line[i + 2] == '\t' || line[i + 2] == ' '))
     {
         if (!double_def_tex("WE", game->we_texture, game, fd))
             return (-1);
-        parse_texture(line, &i, &game->we_texture, 2);
-        return (1);
+        return (parse_texture(line, &i, &game->we_texture, 2));
     }
     return (0);
 }
@@ -92,7 +88,7 @@ int check_colors(char *line, t_game *game, int fd)
         }
         if (!parse_color(line, game))
         {
-            write(2, "Error: Invalid color format.\n", 29);
+            ft_putstr_fd("Error\nInvalid color format.\n", 2);
             return (-1);
         }
         return (1);

@@ -59,6 +59,8 @@ int handle_texcol_line(char *line, t_game *game, int fd)
 {
     int ret;
 
+    if (game->height > 0)
+        return (ft_putstr_fd("Error\nMap is not last.\n", 2), -1);
     ret = textures_p1(line, game, fd);
     if (ret == -1)
         return (-1);
@@ -93,7 +95,7 @@ static int	read_map_lines(int fd, t_game *game)
 		while (line[i] == ' ' || line[i] == '\t')
 			i++;
 		if (game->height > 0 && !line[i])
-			return (write(2, "Error: Empty line in map.\n", 26),
+			return (ft_putstr_fd("Error\nEmpty line in map.\n", 2),
 				free(line), cleanup_parsing(game, fd), 1);
 		if (is_map_line(line))
 		{
@@ -105,6 +107,7 @@ static int	read_map_lines(int fd, t_game *game)
             ret = handle_texcol_line(line, game, fd);
             if (ret == -1)
                 return (free(line), cleanup_parsing(game, fd), 1);
+            free(line);
         }
 		line = get_next_line(fd);
 	}
@@ -116,8 +119,11 @@ int	read_map(int fd, t_game *game)
 	if (read_map_lines(fd, game))
 		return (1);
 	close(fd);
-	if (check_textures(game) || !game->map || !game->height)
+	if (check_textures(game))
 		return (cleanup_parsing(game, -1), 1);
+	if (!game->map || !game->height)
+		return (ft_putstr_fd("Error\nMissing map.\n", 2),
+			cleanup_parsing(game, -1), 1);
 	if (!validate_map(game) || !map_closed_verif(game))
 		return (cleanup_parsing(game, -1), 1);
 	return (0);

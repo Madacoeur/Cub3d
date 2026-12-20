@@ -18,7 +18,7 @@ int	double_def_tex(char *name, char *texture, t_game *game, int fd)
     (void)fd;
 	if (texture != NULL)
 	{
-		write(2, "Error: Double definition of ", 28);
+		ft_putstr_fd("Error\nDouble definition of ", 2);
 		write(2, name, ft_strlen(name));
 		write(2, ".\n", 2);
 		//cleanup_parsing(game, fd);
@@ -39,7 +39,7 @@ int	double_def_col(char *name, int color, t_game *game, int fd)
     (void)fd;
 	if (color == 1)
 	{
-		write(2, "Error: Double definition of ", 28);
+		ft_putstr_fd("Error\nDouble definition of ", 2);
 		write(2, name, ft_strlen(name));
 		write(2, ".\n", 2);
 		cleanup_parsing(game, fd);
@@ -59,7 +59,7 @@ int	check_textures(t_game *game)
 	if (!game->no_texture || !game->so_texture || !game->ea_texture
 		|| !game->we_texture || !game->f_already_def || !game->c_already_def)
 	{
-		write(2, "Error: Missing texture or color.\n", 33);
+		ft_putstr_fd("Error\nMissing texture or color.\n", 2);
 		return (1);
 	}
 	return (0);
@@ -75,7 +75,7 @@ void check_unknown_id(char *line, t_game *game, int fd)
         i++;
     if (line[i])
     {
-        write(2, "Error: Unknown identifier.\n", 27);
+        ft_putstr_fd("Error\nUnknown identifier.\n", 2);
         free(line);
         cleanup_parsing(game, fd);
         exit(1);

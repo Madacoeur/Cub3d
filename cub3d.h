@@ -150,7 +150,7 @@ void	free_textures(t_game *game);
 void	cleanup_parsing(t_game *game, int fd);
 
 /* map_texture_utils.c */
-void	parse_texture(char *line, int *i, char **dest, int len);
+int		parse_texture(char *line, int *i, char **dest, int len);
 int		map_exist(int ac, char **av, int *fd);
 int		is_map_line(char *line);
 void	remove_newline(char *line);
