@@ -117,12 +117,12 @@ void	draw_column(t_game *game, t_ray *ray, int x)
 	// plafond : du haut de l'ecran jusqu'au debut du mur
 	y = 0;
 	while (y < w.start && y < WIN_HEIGHT)
-		put_pixel(&game->screen, x, y++, game->config.ceil_color);
+		put_pixel(&game->screen, x, y++, rgb_to_int(game->ceiling_color));
 	draw_wall(game, &w, x);
 	// sol : de la fin du mur jusqu'en bas de l'ecran
 	y = w.end + 1;
 	if (y < 0)
 		y = 0;
 	while (y < WIN_HEIGHT)
-		put_pixel(&game->screen, x, y++, game->config.floor_color);
+		put_pixel(&game->screen, x, y++, rgb_to_int(game->floor_color));
 }

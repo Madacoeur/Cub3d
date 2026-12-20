@@ -14,12 +14,12 @@
 
 // vrai si le joueur ne peut pas se trouver en (x, y)
 // on garde une petite marge autour de lui pour ne pas coller au mur
-static int	blocked(t_config *config, double x, double y)
+static int	blocked(t_game *game, double x, double y)
 {
-	return (is_wall(config, (int)(x - WALL_MARGIN), (int)(y - WALL_MARGIN))
-		|| is_wall(config, (int)(x + WALL_MARGIN), (int)(y - WALL_MARGIN))
-		|| is_wall(config, (int)(x - WALL_MARGIN), (int)(y + WALL_MARGIN))
-		|| is_wall(config, (int)(x + WALL_MARGIN), (int)(y + WALL_MARGIN)));
+	return (is_wall(game, (int)(x - WALL_MARGIN), (int)(y - WALL_MARGIN))
+		|| is_wall(game, (int)(x + WALL_MARGIN), (int)(y - WALL_MARGIN))
+		|| is_wall(game, (int)(x - WALL_MARGIN), (int)(y + WALL_MARGIN))
+		|| is_wall(game, (int)(x + WALL_MARGIN), (int)(y + WALL_MARGIN)));
 }
 
 // essaie de deplacer le joueur de (dx, dy)
@@ -29,9 +29,9 @@ static void	try_move(t_game *game, double dx, double dy)
 	t_player	*p;
 
 	p = &game->player;
-	if (!blocked(&game->config, p->pos_x + dx, p->pos_y))
+	if (!blocked(game, p->pos_x + dx, p->pos_y))
 		p->pos_x += dx;
-	if (!blocked(&game->config, p->pos_x, p->pos_y + dy))
+	if (!blocked(game, p->pos_x, p->pos_y + dy))
 		p->pos_y += dy;
 }
 

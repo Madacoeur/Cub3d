@@ -55,14 +55,16 @@ int	key_press(int keycode, t_game *game)
 int	main(int argc, char **argv)
 {
 	t_game	game;
+	int		fd;
 
-	ft_bzero(&game, sizeof(t_game));
-	if (argc != 2)
-		exit_error(&game, "usage: ./cub3D <map.cub>");
-	(void)argv;
-	if (fake_parsing(&game.config))
-		exit_error(&game, "parsing failed");
-	// position et orientation de depart du joueur (lues dans config)
+	// parsing de la binome : remplit game (textures, couleurs, map)
+	// en cas d'erreur il affiche le message et libere deja tout
+	init_struct(&game);
+	if (map_exist(argc, argv, &fd))
+		return (1);
+	if (read_map(fd, &game))
+		return (1);
+	// position et orientation de depart du joueur (lues dans la map)
 	init_player(&game);
 	if (init_game(&game))
 		exit_error(&game, "mlx initialisation failed");

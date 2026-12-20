@@ -27,12 +27,16 @@ static void	set_direction(t_player *player, double dir_x, double dir_y)
 // rappel : l'axe y descend, donc le nord c'est y = -1
 void	init_player(t_game *game)
 {
+	int		px;
+	int		py;
 	char	dir;
 
+	// find_player (parsing) donne la case du joueur, la lettre = direction
+	find_player(game, &py, &px);
+	dir = game->map[py][px];
 	// + 0.5 : on se met au milieu de la case, pas dans un coin
-	game->player.pos_x = game->config.start_x + 0.5;
-	game->player.pos_y = game->config.start_y + 0.5;
-	dir = game->config.start_dir;
+	game->player.pos_x = px + 0.5;
+	game->player.pos_y = py + 0.5;
 	if (dir == 'N')
 		set_direction(&game->player, 0, -1);
 	else if (dir == 'S')

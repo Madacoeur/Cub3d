@@ -63,17 +63,17 @@ static void	init_step(t_player *p, t_ray *ray)
 
 // vrai si la case (x, y) est un mur, ou en dehors de la carte (securite)
 // (aussi utilisee par move.c pour les collisions)
-int	is_wall(t_config *config, int x, int y)
+int	is_wall(t_game *game, int x, int y)
 {
-	if (y < 0 || y >= config->map_h || x < 0)
+	if (y < 0 || y >= game->height || x < 0)
 		return (1);
-	if (x >= (int)ft_strlen(config->map[y]))
+	if (x >= (int)ft_strlen(game->map[y]))
 		return (1);
-	return (config->map[y][x] == '1');
+	return (game->map[y][x] == '1');
 }
 
 // dda : on saute de case en case jusqu'a tomber sur un mur
-static void	run_dda(t_config *config, t_ray *ray)
+static void	run_dda(t_game *game, t_ray *ray)
 {
 	while (ray->hit == 0)
 	{
@@ -91,7 +91,7 @@ static void	run_dda(t_config *config, t_ray *ray)
 			ray->map_y += ray->step_y;
 			ray->side = 1;
 		}
-		if (is_wall(config, ray->map_x, ray->map_y))
+		if (is_wall(game, ray->map_x, ray->map_y))
 			ray->hit = 1;
 	}
 	// distance perpendiculaire au mur (evite l'effet fish-eye) :
@@ -107,5 +107,5 @@ void	cast_ray(t_game *game, t_ray *ray, int x)
 {
 	init_ray(&game->player, ray, x);
 	init_step(&game->player, ray);
-	run_dda(&game->config, ray);
+	run_dda(game, ray);
 }

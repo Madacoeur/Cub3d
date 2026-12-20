@@ -13,9 +13,13 @@ LIBFT_DIR   = ./libft
 LIBFT       = $(LIBFT_DIR)/libft.a
 LIBFT_INC   = -I $(LIBFT_DIR)
 
+# get_next_line de la binome (lecture du .cub ligne par ligne)
+GNL_DIR     = ./get_next_line
+GNL_INC     = -I $(GNL_DIR)
+
 HEADER      = cub3d.h
 SRCS        = main.c \
-              free.c \
+              free_game.c \
               draw.c \
               render.c \
               player.c \
@@ -23,15 +27,25 @@ SRCS        = main.c \
               textures.c \
               keys.c \
               move.c \
-              fake_parsing.c
+              errors_check.c \
+              floodfill.c \
+              floodfill_utils.c \
+              free.c \
+              map_texture.c \
+              map_texture_utils.c \
+              parse_rgb.c \
+              textures_colors.c \
+              $(GNL_DIR)/get_next_line.c \
+              $(GNL_DIR)/get_next_line_utils.c
 OBJS        = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-# Compile les .c en .o en incluant le bon chemin pour mlx.h et libft.h
+# Compile les .c en .o en incluant le bon chemin pour mlx.h, libft.h
+# et get_next_line.h
 # (recompile aussi si cub3d.h change)
 %.o: %.c $(HEADER)
-	$(CC) $(CFLAGS) $(MLX_INC) $(LIBFT_INC) -c $< -o $@
+	$(CC) $(CFLAGS) $(MLX_INC) $(LIBFT_INC) $(GNL_INC) -c $< -o $@
 
 # Appelle toujours le Makefile de la libft (exige par le sujet) :
 # si rien n'a change, libft.a garde sa date et cub3D n'est pas relinke
