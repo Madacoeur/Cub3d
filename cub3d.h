@@ -21,6 +21,7 @@
 # include <sys/time.h>
 # include <X11/keysym.h>
 # include "mlx.h"
+# include "libft.h"
 
 # define WIN_WIDTH 800
 # define WIN_HEIGHT 600
@@ -126,11 +127,6 @@ int		key_press(int keycode, t_game *game);
 void	free_config(t_config *config);
 void	free_game(t_game *game);
 void	exit_error(t_game *game, char *msg);
-
-/* utils.c */
-void	ft_bzero(void *s, size_t n);
-size_t	ft_strlen(const char *s);
-char	*ft_strdup(const char *s);
 
 /* draw.c */
 void	put_pixel(t_img *img, int x, int y, int color);
